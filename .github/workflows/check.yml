@@ -1,6 +1,7 @@
 # Checks the websites in src/monitors.json every 30 minutes, for free.
-# A private repo gets 2,000 free GitHub Actions minutes a month; each run counts as at least 1 minute,
-# so every 30 minutes (~1,490 runs a month) fits. Every 20 minutes (~2,230) would not.
+# This repo is public, so GitHub Actions is free with no minute limit, and the checks don't use up the
+# 2,000 free minutes a month that private repos (like Expense Splitter's CI) share.
+# Nothing secret belongs in this repo: passwords go in Settings → Secrets, which stay hidden.
 # GitHub may start a scheduled run a few minutes late when it's busy; that's fine for this.
 name: Uptime check
 

@@ -28,4 +28,6 @@ npm test        # checker tests (fake clock, no internet needed)
 
 ## Schedule
 
-`.github/workflows/check.yml` runs the check every 30 minutes, and by hand from **Actions → Uptime check → Run workflow**. In a private repo this uses about 1,490 of the 2,000 free GitHub Actions minutes a month.
+`.github/workflows/check.yml` runs the check every 30 minutes, and by hand from **Actions → Uptime check → Run workflow**.
+
+This repo is **public** on purpose: GitHub Actions is free and unlimited for public repos, so the checks (~1,490 runs a month) don't use the 2,000 free minutes that private repos share. The code and the app URLs aren't secret; anything that is (like a database password) goes in **Settings → Secrets and variables → Actions**, never in the code.
