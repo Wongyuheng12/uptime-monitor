@@ -7,11 +7,11 @@ name: Uptime check
 
 on:
   schedule:
-    # Every 30 minutes, at :07 and :37 (UTC). Not :00/:30: GitHub is busiest at the start of the hour and
+    # Every 30 minutes, at :08 and :38 (UTC). Not :00/:30: GitHub is busiest at the start of the hour and
     # can delay or even drop scheduled runs then.
-    # GitHub runs the schedule as whoever last changed this line, so that commit must be made with an email
-    # linked to a GitHub account (this repo uses the account's noreply address).
-    - cron: '7,37 * * * *'
+    # GitHub runs the schedule as whoever last changed the cron line below, so that commit must be made with
+    # an email linked to a GitHub account (this repo uses the account's noreply address).
+    - cron: '8,38 * * * *'
   # Also lets you run it by hand: Actions → Uptime check → Run workflow.
   workflow_dispatch:
 
