@@ -16,9 +16,9 @@ jobs:
     # A check gives up on a site after ~2 minutes, so 5 minutes is plenty; stops a stuck run using up minutes.
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 20
           cache: npm
