@@ -1,0 +1,29 @@
+# Checks the websites in src/monitors.json every 30 minutes, for free.
+# A private repo gets 2,000 free GitHub Actions minutes a month; each run counts as at least 1 minute,
+# so every 30 minutes (~1,490 runs a month) fits. Every 20 minutes (~2,230) would not.
+# GitHub may start a scheduled run a few minutes late when it's busy; that's fine for this.
+name: Uptime check
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  # Also lets you run it by hand: Actions → Uptime check → Run workflow.
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    # A check gives up on a site after ~2 minutes, so 5 minutes is plenty; stops a stuck run using up minutes.
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+
+      - name: Check websites
+        run: npm run check
